@@ -1,0 +1,28 @@
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chipb{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #ffffff30;background:transparent;color:var(--tx);font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer;transition:background .28s,color .28s,border-color .28s}
+.chipb:hover{border-color:var(--lime)}
+.chipb.on{background:var(--lime);color:#0b0b10;border-color:var(--lime)}
+.galeria{columns:2;column-gap:12px}
+.galeria figure{margin:0 0 12px;break-inside:avoid}
+.galeria figure[hidden]{display:none}
+.galeria button{display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--card);cursor:zoom-in;position:relative}
+.galeria img{width:100%;transition:transform .5s var(--ease)}
+.galeria button:hover img{transform:scale(1.04)}
+.galeria button::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 0 var(--lime);transition:box-shadow .28s}
+.galeria button:hover::after{box-shadow:inset 0 0 0 3px var(--lime)}
+
+/* Lightbox */
+#lb{border:0;padding:0;background:transparent;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
+#lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 12px 16px}
+#lb::backdrop{background:rgba(5,5,8,.94)}
+#lb-img{max-width:100%;max-height:calc(100dvh - 190px);width:auto;border-radius:14px;object-fit:contain}
+#lb-cap{margin:0;max-width:560px;text-align:center;color:var(--mut);font-size:.95rem}
+.lb-x,.lb-n{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--card);color:var(--lime);cursor:pointer}
+.lb-x{top:8px;right:8px}
+.lb-n{top:50%;margin-top:-26px}
+.lb-p{left:6px}.lb-p .i{transform:rotate(90deg)}
+.lb-s{right:6px}.lb-s .i{transform:rotate(-90deg)}
+.lb-n{background:#1a1a24cc}
+@media (min-width:600px){.galeria{columns:3;column-gap:16px}.galeria figure{margin-bottom:16px}}
+@media (min-width:1000px){.galeria{columns:4}}
+@media (max-height:480px) and (orientation:landscape){#lb-img{max-height:calc(100dvh - 110px)}#lb[open]{padding-top:44px}}
