@@ -1,6 +1,20 @@
 (function () {
   var lista = document.getElementById('galeria-lista'), lb = document.getElementById('lb');
   if (!lista || !lb) return;
+  // Para sumar una foto: copiarla a img/ y agregar una fila acá [archivo, categoría (deco|otros), ancho, alto, descripción]
+  var FOTOS = [
+    ['maceta-acanalada', 'deco', 1204, 1599, 'Maceta blanca acanalada con una suculenta'],
+    ['juguete-gato-patitas', 'otros', 1204, 1600, 'Juguete rosa con huellitas para gatos, con pelotita adentro'],
+    ['joyero-cactus', 'deco', 1200, 1600, 'Joyero con forma de cactus verde sobre base de madera'],
+    ['botella-nos-deco', 'deco', 963, 1280, 'Botella decorativa azul y dorada impresa en 3D'],
+    ['soporte-celu-llavero', 'otros', 720, 1280, 'Soporte para celular violeta con llavero'],
+    ['cactus-verde', 'deco', 1204, 1600, 'Cactus verde decorativo con base marrón'],
+    ['cascanueces-y-casitas', 'deco', 1204, 1600, 'Figura y casitas blancas decorativas impresas en 3D'],
+    ['set-blanco', 'deco', 1204, 1600, 'Set decorativo blanco con arbolito, figura y casita']
+  ];
+  lista.innerHTML = FOTOS.map(function (f) {
+    return '<figure data-c="' + f[1] + '"><button type="button"><img loading="lazy" src="img/' + f[0] + '.jpg" width="' + f[2] + '" height="' + f[3] + '" alt="' + f[4] + '"></button></figure>';
+  }).join('');
   var figs = [].slice.call(lista.querySelectorAll('figure')), vis = [], idx = 0;
   var img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap'), wa = document.getElementById('lb-wa');
 

@@ -1,20 +1,37 @@
 # TREE — GILADITAS-WEB
+> Estructura auto-generada por generate-tree.py. Las notas entre parentesis
+> y la seccion '## RELACIONES' se PRESERVAN entre regeneraciones.
 
 ```
-index.html            página única (secciones: inicio, que-hacemos, galeria, como-pedir, a-pedido, navidad, preguntas, contacto)
-404.html              página de error (autónoma, usa img/logo.jpg y favicon.svg)
-favicon.svg
-css/base.css          variables, tipografía, header/menú, botones, hero
-css/secciones.css     tarjetas, pasos, dos columnas, FAQ, contacto, footer, botón WhatsApp, animaciones de entrada
-css/galeria.css       filtros, grilla de fotos, lightbox
-js/menu.js            menú hamburguesa
-js/galeria.js         filtro por categoría + lightbox (flechas, swipe, "Consultar por este")
-js/animaciones.js     entradas con IntersectionObserver (clase .in sobre [data-r]) + sombra del header
-img/                  fotos (13) + logo.jpg + iconos.svg (sprite, se usa con <use href="img/iconos.svg#id">)
+GILADITAS-WEB/
+├── [css]
+│   ├── base.css
+│   ├── galeria.css
+│   └── secciones.css
+├── [img]
+│   ├── botella-nos-deco.jpg
+│   ├── cactus-verde.jpg
+│   ├── cascanueces-y-casitas.jpg
+│   ├── iconos.svg
+│   ├── joyero-cactus.jpg
+│   ├── juguete-gato-patitas.jpg
+│   ├── logo.jpg
+│   ├── maceta-acanalada.jpg
+│   ├── set-blanco.jpg
+│   └── soporte-celu-llavero.jpg
+├── [js]
+│   ├── animaciones.js
+│   ├── galeria.js
+│   └── menu.js
+├── 404.html
+├── CLAUDE.md
+├── favicon.svg
+├── index.html
+└── TREE.md
 ```
 
 ## RELACIONES
 - `index.html` carga los 3 CSS y los 3 JS (`defer`). Un script inline en `<head>` pone `class="js"` en `<html>`: sin esa clase los `[data-r]` se ven normales.
-- `galeria.js` lee los `<figure data-c>` de `#galeria-lista` y los controles `[data-f]`; el lightbox es el `<dialog id="lb">` de `index.html`.
+- `galeria.js` arma los `<figure>` desde el arreglo `FOTOS` (un solo lugar para sumar fotos) dentro de `#galeria-lista` y los controles `[data-f]`; el lightbox es el `<dialog id="lb">` de `index.html`.
 - `menu.js` cambia el icono del botón (`#burger`) en `img/iconos.svg`.
-- `og:image` apunta a la URL absoluta de `img/mesa-navidena.jpg`; si cambia la URL del sitio, cambiarla.
+- `og:image` apunta a la URL absoluta de `img/maceta-acanalada.jpg`; si cambia la URL del sitio, cambiarla.

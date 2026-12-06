@@ -16,7 +16,6 @@
 .ticks{list-style:none;padding:0;margin:0 0 1.6rem}
 .ticks li{position:relative;padding:6px 0 6px 30px;color:var(--mut)}
 .ticks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--lime)}
-.nav-sec{background:linear-gradient(135deg,#a63cff33,transparent 60%),var(--bg)}
 
 /* FAQ */
 .faq-w{max-width:780px}
